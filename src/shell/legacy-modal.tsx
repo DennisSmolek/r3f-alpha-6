@@ -113,21 +113,21 @@ export function LegacyLink() {
         <button type="button" className="legacy-close" aria-label="Close" onClick={close}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" /></svg></button>
         <p className="legacy-eyebrow">The legacy path</p>
         <h2 id="legacy-title">WebGL is still here.</h2>
-        <p className="legacy-lead">WebGPU is the new default, but nobody is getting left behind. If your project runs on <code>WebGLRenderer</code> it still has a home in v10. Pick whichever switch suits you.</p>
+        <p className="legacy-lead">WebGPU is the new default, but nobody is getting left behind. If your project runs on <code>WebGLRenderer</code> it still has a home in v10. Switching back is one import.</p>
         <ol className="legacy-options">
           <li>
-            <h3>Add one prop</h3>
-            <pre><code>&lt;Canvas <mark>legacy</mark>&gt;</code></pre>
-            <p>Tag your Canvas with <code>legacy</code> and r3f loads the WebGLRenderer for you. Nothing else changes.</p>
+            <h3>Import the legacy Canvas</h3>
+            <pre><code>import {'{ Canvas }'} from '@react-three/fiber/<mark>legacy</mark>'</code></pre>
+            <p>That Canvas creates a <code>WebGLRenderer</code>. Nothing else in your scene has to change.</p>
           </li>
           <li>
-            <h3>Or move your imports</h3>
-            <pre><code>import {'{ Canvas }'} from '@react-three/fiber/<mark>legacy</mark>'</code></pre>
-            <p>Point your imports at the legacy entry and the whole tree renders with WebGL, types included.</p>
+            <h3>Point the hooks there too</h3>
+            <pre><code>import {'{ useThree }'} from '@react-three/fiber/<mark>legacy</mark>'</code></pre>
+            <p>Hooks from the same entry are typed for WebGL, so <code>state.renderer</code> needs no cast.</p>
           </li>
         </ol>
         <h3 className="legacy-why">Why make it a break?</h3>
-        <p>The new renderer from three.js already falls back to WebGL 2 on its own. Its core, its node materials and the systems around them are still young though, and existing shaders, materials and post-processing don't carry over one to one. Rather than swap renderers under your feet, we made WebGPU the default and kept WebGL one prop away.</p>
+        <p>The new renderer from three.js already falls back to WebGL 2 on its own. Its core, its node materials and the systems around them are still young though, and existing shaders, materials and post-processing don't carry over one to one. Rather than swap renderers under your feet, we made WebGPU the default and kept WebGL one import away.</p>
         <div className="legacy-actions">
           <a className="legacy-primary" href="https://r3f.docs.pmnd.rs/next/migration/v10#do-i-need-to-switch-to-webgpu?">Read the WebGL guide <span aria-hidden="true">→</span></a>
           <button type="button" onClick={close}>Got it</button>

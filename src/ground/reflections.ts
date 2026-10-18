@@ -1,5 +1,5 @@
 import { BackSide, CubeCamera, CubeRenderTarget, HalfFloatType, Mesh, MeshBasicNodeMaterial, PMREMGenerator, SphereGeometry, type DirectionalLight, type Object3D, type RenderTarget, type Scene, type Texture, type Vector3, type WebGPURenderer } from 'three/webgpu';
-import { cos, pmremTexture, positionLocal, sin, uniform, vec3 } from 'three/tsl';
+import { cos, float, pmremTexture, positionLocal, sin, uniform, vec3 } from 'three/tsl';
 
 /**
  * Reflections for the glass that include the room it lies in. A cube camera at the title photographs the
@@ -16,7 +16,7 @@ export function createReflections(renderer: WebGPURenderer, scene: Scene, sky: T
   const angle = uniform(0), strength = uniform(1);
   const direction = positionLocal.normalize(), c = cos(angle), s = sin(angle);
   const material = new MeshBasicNodeMaterial({ side: BackSide, depthTest: false, depthWrite: false, toneMapped: false });
-  material.colorNode = pmremTexture(sky, vec3(direction.x.mul(c).add(direction.z.mul(s)), direction.y, direction.z.mul(c).sub(direction.x.mul(s)))).mul(strength);
+  material.colorNode = pmremTexture(sky, vec3(direction.x.mul(c).add(direction.z.mul(s)), direction.y, direction.z.mul(c).sub(direction.x.mul(s))), float(0)).mul(strength);
   const geometry = new SphereGeometry(radius, 32, 16);
   const dome = new Mesh(geometry, material);
   dome.layers.set(skyLayer);
